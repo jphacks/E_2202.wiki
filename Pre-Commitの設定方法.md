@@ -1,5 +1,6 @@
 ## Pre-Commitの設定
-`.git/hooks/pre-commit`に以下の設定を追加する。
+`.git/hooks/pre-commit`に以下の設定を追加する。  
+また、実行権限をつけるために`$chmod 755 .git/hooks/pre-commit`を実行する。
 
 
 Pre-Commitでは4つの項目を実行している。
