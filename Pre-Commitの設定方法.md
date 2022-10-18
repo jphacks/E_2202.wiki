@@ -5,6 +5,8 @@
 
 Pre-Commitでは2つの項目を実行している。
 * mypyを通していないコミットを防ぐ🛡
+* eslintを通していないコミットを防ぐ🛡
+* prettierを通していないコミットを防ぐ🛡
 * masterへのコミットを防ぐ🛡
 
 ```
@@ -69,6 +71,15 @@ if [ ${mypy} = 1 ]; then
   echo "エラー：mypyを通してください"; exit 1
 fi
 
+eslint=`docker-compose exec -T  web npm run lint 1>/dev/null ; echo $?`
+if [ ${eslint} = 1 ]; then
+  echo "エラー：ESLintを通してください"; exit 1
+fi
+
+prettier=`docker-compose exec -T  web npm run prettier:check 1>/dev/null ; echo $?`
+if [ ${prettier} = 1 ]; then
+  echo "エラー：Prettierを通してください"; exit 1
+fi
 
 # If there are whitespace errors, print the offending file names and fail.
 exec git diff-index --check --cached $against --
