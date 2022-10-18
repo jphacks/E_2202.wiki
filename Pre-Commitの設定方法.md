@@ -4,9 +4,7 @@
 
 
 Pre-Commitでは4つの項目を実行している。
-* masterブランチでコミットすることを防ぐ🛡
 * mypyを通していないコミットを防ぐ🛡
-* linterを通していないコミットを防ぐ🛡
 * formatterでコードの綺麗にしてくれる🧹
 
 ```
@@ -71,14 +69,6 @@ if [ ${mypy} = 1 ]; then
   echo "エラー：mypyを通してください"; exit 1
 fi
 
-# flake8
-flake8=`docker-compose exec -T server flake8 main.py ; echo $?`
-if [ ${flake8} = 1 ]; then
-   echo "エラー：リンターを通してください"; exit 1
-fi
-
-# black
-docker-compose exec -T server python -m black main.py
 
 # If there are whitespace errors, print the offending file names and fail.
 exec git diff-index --check --cached $against --
