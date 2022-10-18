@@ -3,9 +3,9 @@
 また、実行権限をつけるために`$ chmod 755 .git/hooks/pre-commit`を実行する。
 
 
-Pre-Commitでは4つの項目を実行している。
+Pre-Commitでは2つの項目を実行している。
 * mypyを通していないコミットを防ぐ🛡
-* formatterでコードの綺麗にしてくれる🧹
+* masterへのコミットを防ぐ🛡
 
 ```
 #!/bin/sh
